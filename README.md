@@ -1,66 +1,37 @@
-## Foundry
+# Lab 2PC + Blockchain Sepolia
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Simulação de transferência bancária distribuída com protocolo 2PC e registro de decisão em smart contract na rede Sepolia.
 
-Foundry consists of:
+## Arquitetura
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+- `bankA.js` — participante com saldo 100
+- `bankB.js` — participante com saldo 20
+- `coordinator.js` — coordenador 2PC + integração Sepolia
+- `src/CommitLog.sol` — smart contract de registro de decisões
 
-## Documentation
+## Smart Contract
 
-https://book.getfoundry.sh/
+Endereço: `0xAA482D50b34BBd643eDE2AA4F88De230E1F65C34`
 
-## Usage
+## Como rodar
 
-### Build
+```bash
+npm install
 
-```shell
-$ forge build
+# Terminal 1
+node bankA.js
+
+# Terminal 2
+node bankB.js
+
+# Terminal 3
+node coordinator.js
 ```
 
-### Test
+## .env necessário
 
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+```env
+SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/YOUR_KEY
+PRIVATE_KEY=0xYOUR_PRIVATE_KEY
+CONTRACT_ADDRESS=0xAA482D50b34BBd643eDE2AA4F88De230E1F65C34
 ```
